@@ -12,8 +12,8 @@
       "subtitle": "A Path of Self-Inquiry",
       "host": "HC Pressbooks",
       "base_url": "https://pressbooks.hcfl.edu/meditations/",
-      "visibility": "private",
-      "status": "In development: front matter, all seven parts and back matter installed (private while under review).",
+      "visibility": "public",
+      "status": "Published.",
       "companion_app": null,
       "front_matter": [
         {
