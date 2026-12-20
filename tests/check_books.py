@@ -29,6 +29,15 @@ for b in data["books"]:
         if u and not u.startswith("https://"):
             errors.append(f"{where}: link must be https: {u}")
     slugs = set()
+    for key in ("front_matter", "back_matter"):
+        for c in b.get(key, []):
+            if not SLUG.match(c["slug"]):
+                errors.append(f"{where}: bad {key} slug '{c['slug']}'")
+            if (key, c["slug"]) in slugs:
+                errors.append(f"{where}: duplicate {key} slug '{c['slug']}'")
+            slugs.add((key, c["slug"]))
+            if c["state"] not in STATES:
+                errors.append(f"{where}: {c['slug']} has unknown state '{c['state']}'")
     for p in b["parts"]:
         for s in [p["slug"]] + [c["slug"] for c in p["chapters"]]:
             if not SLUG.match(s):
