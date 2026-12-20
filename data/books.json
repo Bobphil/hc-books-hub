@@ -13,8 +13,25 @@
       "host": "HC Pressbooks",
       "base_url": "https://pressbooks.hcfl.edu/meditations/",
       "visibility": "private",
-      "status": "In development: all seven parts installed (private while under review).",
+      "status": "In development: front matter, all seven parts and back matter installed (private while under review).",
       "companion_app": null,
+      "front_matter": [
+        {
+          "title": "Welcome: What This Path Is",
+          "slug": "welcome",
+          "state": "installed"
+        },
+        {
+          "title": "Before You Begin",
+          "slug": "before-you-begin",
+          "state": "installed"
+        },
+        {
+          "title": "One Method: Six Moves at Three Scales",
+          "slug": "one-method",
+          "state": "installed"
+        }
+      ],
       "parts": [
         {
           "title": "Part 1 — Attend: Here I Am",
@@ -152,6 +169,23 @@
               "state": "installed"
             }
           ]
+        }
+      ],
+      "back_matter": [
+        {
+          "title": "Logs and Check-In Sheets",
+          "slug": "logs-and-check-in-sheets",
+          "state": "installed"
+        },
+        {
+          "title": "Companion Chapters in the Two Books",
+          "slug": "companion-chapters",
+          "state": "installed"
+        },
+        {
+          "title": "Where Claims Are Checked",
+          "slug": "where-claims-are-checked",
+          "state": "installed"
         }
       ]
     },
