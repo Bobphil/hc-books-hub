@@ -47,6 +47,21 @@
   }
   function chapterUrl(book, slug) { return book.base_url + "chapter/" + slug + "/"; }
   function partUrl(book, slug) { return book.base_url + "part/" + slug + "/"; }
+  function matterUrl(book, kind, slug) { return book.base_url + kind + "/" + slug + "/"; }
+  function matterBox(book, label, kind, items) {
+    var box = el("div", { "class": "part" });
+    box.appendChild(el("h3", null, label));
+    var ul = el("ul");
+    items.forEach(function (c) {
+      var li = el("li");
+      if (c.state === "installed") li.appendChild(el("a", { href: matterUrl(book, kind, c.slug) }, c.title));
+      else li.appendChild(document.createTextNode(c.title));
+      if (STATE_LABEL[c.state]) li.appendChild(el("span", { "class": "state" }, "(" + STATE_LABEL[c.state] + ")"));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    return box;
+  }
   var STATE_LABEL = { installed: "", ready: "ready to install", held: "drafted, held", planned: "planned" };
 
   function renderBook(book) {
@@ -67,6 +82,7 @@
     }
     if (book.parts && book.parts.length) {
       var d = el("details"); d.appendChild(el("summary", null, "Contents"));
+      if (book.front_matter && book.front_matter.length) d.appendChild(matterBox(book, "Front matter", "front-matter", book.front_matter));
       book.parts.forEach(function (p) {
         var box = el("div", { "class": "part" });
         var h = el("h3"); var live = p.chapters.some(function (c) { return c.state === "installed"; });
@@ -81,6 +97,7 @@
         });
         box.appendChild(ul); d.appendChild(box);
       });
+      if (book.back_matter && book.back_matter.length) d.appendChild(matterBox(book, "Back matter", "back-matter", book.back_matter));
       card.appendChild(d);
     }
     return card;
