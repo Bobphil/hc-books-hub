@@ -1,4 +1,4 @@
-"""Checks data/books.json without contacting any live site.
+Checks data/books.json without contacting any live site.
 
 Run: python tests/check_books.py
 """
