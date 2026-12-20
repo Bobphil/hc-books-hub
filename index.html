@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HC Books Hub</title>
+<style>
+  :root { --ink:#1f2328; --muted:#5a6270; --line:#d9dde3; --accent:#2f5d8a; --bg:#fbfaf7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.55 Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; }
+  .lede { color: var(--muted); margin: 0 0 2rem; }
+  .book { background:#fff; border:1px solid var(--line); border-radius:10px; padding:1.25rem 1.4rem; margin:0 0 1.25rem; }
+  .book h2 { margin:0; font-size:1.35rem; }
+  .book .sub { color:var(--muted); font-style:italic; margin:.1rem 0 .6rem; }
+  .meta { font:14px/1.4 system-ui, sans-serif; color:var(--muted); margin:.2rem 0 .8rem; }
+  .badge { display:inline-block; font:12px/1 system-ui, sans-serif; padding:.3rem .5rem; border-radius:999px; border:1px solid var(--line); margin-right:.35rem; }
+  .badge.private { background:#fff4e5; border-color:#f0c88a; }
+  .badge.public { background:#eaf6ec; border-color:#9fd3a8; }
+  a { color:var(--accent); }
+  .links a { margin-right: 1rem; font-family: system-ui, sans-serif; font-size: 15px; }
+  details { margin-top: .8rem; }
+  summary { cursor:pointer; font-family: system-ui, sans-serif; font-size: 15px; }
+  .part { margin:.8rem 0 0; }
+  .part h3 { font-size:1rem; margin:.4rem 0; }
+  .part ul { margin:.2rem 0 0 1.1rem; padding:0; }
+  .part li { margin:.15rem 0; }
+  .state { font:12px system-ui, sans-serif; color:var(--muted); margin-left:.4rem; }
+  .note { font:14px/1.5 system-ui, sans-serif; color:var(--muted); border-top:1px solid var(--line); padding-top:1rem; margin-top:2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="hubTitle">HC Books Hub</h1>
+  <p class="lede" id="hubNote">A front door to the books and their companion tools.</p>
+  <div id="books" aria-live="polite"><p>Loading…</p></div>
+  <p class="note" id="hubFoot"></p>
+</main>
+<script>
+(function () {
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function chapterUrl(book, slug) { return book.base_url + "chapter/" + slug + "/"; }
+  function partUrl(book, slug) { return book.base_url + "part/" + slug + "/"; }
+  var STATE_LABEL = { installed: "", ready: "ready to install", held: "drafted, held", planned: "planned" };
+
+  function renderBook(book) {
+    var card = el("section", { "class": "book", id: book.id });
+    card.appendChild(el("h2", null, book.title));
+    if (book.subtitle) card.appendChild(el("p", { "class": "sub" }, book.subtitle));
+    var meta = el("p", { "class": "meta" });
+    meta.appendChild(el("span", { "class": "badge " + book.visibility }, book.visibility));
+    meta.appendChild(document.createTextNode(book.host + " · " + book.status));
+    card.appendChild(meta);
+    var links = el("p", { "class": "links" });
+    links.appendChild(el("a", { href: book.base_url }, "Open the book"));
+    (book.alt_urls || []).forEach(function (u) { links.appendChild(el("a", { href: u }, "Other copy")); });
+    if (book.companion_app) links.appendChild(el("a", { href: book.companion_app }, "Companion app"));
+    card.appendChild(links);
+    if (book.visibility === "private") {
+      card.appendChild(el("p", { "class": "meta" }, "This book is private while in development. Its links open an HC sign-in page unless you have access."));
+    }
+    if (book.parts && book.parts.length) {
+      var d = el("details"); d.appendChild(el("summary", null, "Contents"));
+      book.parts.forEach(function (p) {
+        var box = el("div", { "class": "part" });
+        var h = el("h3"); var live = p.chapters.some(function (c) { return c.state === "installed"; });
+        h.appendChild(live ? el("a", { href: partUrl(book, p.slug) }, p.title) : document.createTextNode(p.title)); box.appendChild(h);
+        var ul = el("ul");
+        p.chapters.forEach(function (c) {
+          var li = el("li");
+          if (c.state === "installed") li.appendChild(el("a", { href: chapterUrl(book, c.slug) }, c.title));
+          else li.appendChild(document.createTextNode(c.title));
+          if (STATE_LABEL[c.state]) li.appendChild(el("span", { "class": "state" }, "(" + STATE_LABEL[c.state] + ")"));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul); d.appendChild(box);
+      });
+      card.appendChild(d);
+    }
+    return card;
+  }
+
+  fetch("data/books.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      document.getElementById("hubTitle").textContent = data.hub.title;
+      document.getElementById("hubNote").textContent = data.hub.note;
+      document.getElementById("hubFoot").textContent = data.hub.owner + " · " + data.hub.license;
+      var wrap = document.getElementById("books"); wrap.textContent = "";
+      data.books.forEach(function (b) { wrap.appendChild(renderBook(b)); });
+    })
+    .catch(function (e) {
+      document.getElementById("books").textContent = "The book list could not be loaded (" + e.message + ").";
+    });
+})();
+</script>
+</body>
+</html>
