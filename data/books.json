@@ -38,7 +38,7 @@
           "slug": "part-1-attend",
           "chapters": [
             {
-              "title": "Meditation I: Here I Am",
+              "title": "Meditation 1: Here I Am",
               "slug": "meditation-i-here-i-am",
               "state": "installed"
             },
@@ -48,7 +48,7 @@
               "state": "installed"
             },
             {
-              "title": "Wider Frame — Meditation II: How Extraordinary That I Am Here",
+              "title": "Wider Frame for Stage 1: How Extraordinary That I Am Here",
               "slug": "meditation-ii-how-extraordinary-that-i-am-here",
               "state": "installed"
             }
@@ -59,7 +59,7 @@
           "slug": "part-2-trace",
           "chapters": [
             {
-              "title": "Meditation V: How I Became the Person I Am",
+              "title": "Meditation 2: How I Became the Person I Am",
               "slug": "meditation-v-how-i-became-the-person-i-am",
               "state": "installed"
             },
@@ -69,7 +69,7 @@
               "state": "installed"
             },
             {
-              "title": "Wider Frame — Meditation III: The Many That Make Me One",
+              "title": "Wider Frame for Stage 2: The Many That Make Me One",
               "slug": "meditation-iii-the-many-that-make-me-one",
               "state": "installed"
             }
@@ -80,7 +80,7 @@
           "slug": "part-3-situate",
           "chapters": [
             {
-              "title": "Meditation IV: The World That Becomes Significant to Me",
+              "title": "Meditation 3: The World That Becomes Significant to Me",
               "slug": "meditation-iv-the-world-that-becomes-significant-to-me",
               "state": "installed"
             },
@@ -90,7 +90,7 @@
               "state": "installed"
             },
             {
-              "title": "Wider Frame — Meditation VI: The Worlds of Other Beings",
+              "title": "Wider Frame for Stage 3: The Worlds of Other Beings",
               "slug": "meditation-vi-the-worlds-of-other-beings",
               "state": "installed"
             }
@@ -101,7 +101,7 @@
           "slug": "part-4-examine-the-record",
           "chapters": [
             {
-              "title": "Meditation VII: The Maps Through Which I Understand",
+              "title": "Meditation 4: The Maps Through Which I Understand",
               "slug": "meditation-vii-the-maps-through-which-i-understand",
               "state": "installed"
             },
@@ -111,7 +111,7 @@
               "state": "installed"
             },
             {
-              "title": "Wider Frame — Meditation IX: Understanding My Understanding",
+              "title": "Wider Frame for Stage 4: Understanding My Understanding",
               "slug": "meditation-ix-understanding-my-understanding",
               "state": "installed"
             }
@@ -122,7 +122,7 @@
           "slug": "part-5-examine-a-practice",
           "chapters": [
             {
-              "title": "Meditation VIII: When My Understanding Changes",
+              "title": "Meditation 5: When My Understanding Changes",
               "slug": "meditation-viii-when-my-understanding-changes",
               "state": "installed"
             },
@@ -138,7 +138,7 @@
           "slug": "part-6-try",
           "chapters": [
             {
-              "title": "Meditation XI: What Is Worth Becoming?",
+              "title": "Meditation 6: What Is Worth Becoming?",
               "slug": "meditation-xi-what-is-worth-becoming",
               "state": "installed"
             },
@@ -148,7 +148,7 @@
               "state": "installed"
             },
             {
-              "title": "Wider Frame — Meditation X: What We Can Become Together",
+              "title": "Wider Frame for Stage 6: What We Can Become Together",
               "slug": "meditation-x-what-we-can-become-together",
               "state": "installed"
             }
@@ -159,7 +159,7 @@
           "slug": "part-7-return",
           "chapters": [
             {
-              "title": "Meditation XII: Here I Am Again",
+              "title": "Meditation 7: Here I Am Again",
               "slug": "meditation-xii-here-i-am-again",
               "state": "installed"
             },
